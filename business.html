@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Perfil de negocio en Bien de Barrio." />
+    <title>Perfil de negocio | Bien de Barrio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="business-page">
+    <header class="site-header">
+      <a class="brand" href="index.html#inicio" aria-label="Bien de Barrio, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">b</span>
+        <span>bien de barrio</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="index.html#categorias">Categorías</a>
+        <a href="index.html#cerca">Cerca tuyo</a>
+      </nav>
+      <a class="header-login" href="auth.html">Ingresar</a>
+      <a class="header-cta" href="publish.html">Publicar mi negocio</a>
+      <button class="menu-button" type="button" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </header>
+
+    <main>
+      <section class="profile-section" aria-labelledby="profile-name">
+        <div class="profile-container">
+          <a class="back-link" href="results.html"><span aria-hidden="true">←</span> Volver a resultados</a>
+
+          <div class="profile-cover profile-cover-plumber" id="profile-cover" aria-hidden="true">
+            <span id="profile-cover-icon">◎</span>
+            <p id="profile-cover-label">Servicio de confianza</p>
+          </div>
+
+          <div class="profile-card">
+            <div class="profile-main">
+              <div class="profile-category-row">
+                <span class="business-tag" id="profile-category">Plomería</span>
+                <span class="open-status" id="profile-status">Abierto ahora</span>
+              </div>
+              <h1 id="profile-name">El Rápido Servicios</h1>
+              <p class="profile-description" id="profile-description">Reparaciones de plomería, gas y urgencias para tu hogar.</p>
+              <div class="profile-facts">
+                <span id="profile-location">⌖ Villa del Parque</span>
+                <span id="profile-distance">• A 6 cuadras</span>
+                <span class="rating" id="profile-rating">★ 4.9 <small>(38 opiniones)</small></span>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button class="profile-contact-button" type="button" data-profile-contact>Contactar por WhatsApp</button>
+              <button class="phone-button" type="button" data-profile-phone>Ver teléfono</button>
+            </div>
+          </div>
+
+          <div class="profile-note">
+            <span aria-hidden="true">✓</span>
+            <p>Los datos de contacto se comparten directamente con el negocio.</p>
+          </div>
+
+          <section class="business-gallery" aria-labelledby="gallery-title">
+            <div class="gallery-heading">
+              <div>
+                <p class="eyebrow">CONOCÉ SU TRABAJO</p>
+                <h2 id="gallery-title">Galería del negocio</h2>
+              </div>
+            </div>
+
+            <div class="gallery-blocks" id="gallery-blocks">
+              <div class="gallery-block" aria-label="Bloque 1 de fotos">
+                <figure class="gallery-photo"><span class="gallery-photo-label">Foto 1</span></figure>
+                <figure class="gallery-photo"><span class="gallery-photo-label">Foto 2</span></figure>
+                <figure class="gallery-photo"><span class="gallery-photo-label">Foto 3</span></figure>
+              </div>
+              <div class="gallery-block" aria-label="Bloque 2 de fotos">
+                <figure class="gallery-photo"><span class="gallery-photo-label">Foto 4</span></figure>
+                <figure class="gallery-photo"><span class="gallery-photo-label">Foto 5</span></figure>
+                <figure class="gallery-photo"><span class="gallery-photo-label">Foto 6</span></figure>
+              </div>
+              <div class="gallery-block" aria-label="Bloque 3 de fotos">
+                <figure class="gallery-photo"><span class="gallery-photo-label">Foto 7</span></figure>
+                <figure class="gallery-photo"><span class="gallery-photo-label">Foto 8</span></figure>
+                <figure class="gallery-photo"><span class="gallery-photo-label">Foto 9</span></figure>
+              </div>
+              <div class="gallery-block" aria-label="Bloque 4 de fotos">
+                <figure class="gallery-photo"><span class="gallery-photo-label">Foto 10</span></figure>
+                <figure class="gallery-photo"><span class="gallery-photo-label">Foto 11</span></figure>
+                <figure class="gallery-photo"><span class="gallery-photo-label">Foto 12</span></figure>
+              </div>
+            </div>
+
+            <p class="gallery-helper">Imágenes de muestra. Cada comercio podrá mostrar sus trabajos, productos o local.</p>
+          </section>
+
+          <section class="profile-details" aria-label="Información del negocio">
+            <div class="profile-details-main">
+              <section class="detail-panel" aria-labelledby="about-title">
+                <p class="eyebrow">SOBRE EL NEGOCIO</p>
+                <h2 id="about-title">Un poco más sobre <span id="about-business-name">este negocio</span></h2>
+                <p id="profile-about">Atención cercana y responsable para resolver lo que necesitás en tu casa.</p>
+              </section>
+
+              <section class="detail-panel" aria-labelledby="services-title">
+                <p class="eyebrow">LO QUE OFRECE</p>
+                <h2 id="services-title">Servicios</h2>
+                <div class="service-tags" id="profile-services"></div>
+              </section>
+
+              <section class="detail-panel reviews-panel" aria-labelledby="reviews-title">
+                <div class="reviews-title-row">
+                  <div>
+                    <p class="eyebrow">EXPERIENCIAS DE VECINOS</p>
+                    <h2 id="reviews-title">Opiniones</h2>
+                  </div>
+                  <span class="reviews-score" id="reviews-score">★ 4.9</span>
+                </div>
+                <div class="review-list" id="profile-reviews"></div>
+                <button class="write-review-button" type="button" data-write-review>Escribir una opinión</button>
+              </section>
+            </div>
+
+            <aside class="profile-details-side">
+              <section class="side-detail-card" aria-labelledby="hours-title">
+                <h2 id="hours-title">Horarios</h2>
+                <p class="today-status" id="today-status">Abierto hoy</p>
+                <ul class="hours-list" id="profile-hours"></ul>
+              </section>
+
+              <section class="side-detail-card coverage-card" aria-labelledby="coverage-title">
+                <span class="coverage-icon" aria-hidden="true">⌖</span>
+                <h2 id="coverage-title">Zona de atención</h2>
+                <p id="profile-coverage">Villa del Parque y barrios cercanos.</p>
+                <span class="coverage-note">Consultá por otras zonas</span>
+              </section>
+            </aside>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

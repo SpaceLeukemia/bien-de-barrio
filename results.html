@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Resultados de búsqueda de Bien de Barrio." />
+    <title>Resultados | Bien de Barrio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="results-page">
+    <header class="site-header">
+      <a class="brand" href="index.html#inicio" aria-label="Bien de Barrio, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">b</span>
+        <span>bien de barrio</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="index.html#categorias">Categorías</a>
+        <a href="index.html#cerca">Cerca tuyo</a>
+      </nav>
+
+      <a class="header-login" href="auth.html">Ingresar</a>
+      <a class="header-cta" href="publish.html">Publicar mi negocio</a>
+
+      <button class="menu-button" type="button" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="results-hero" aria-labelledby="results-title">
+        <div class="results-container">
+          <a class="back-link" href="index.html#inicio"><span aria-hidden="true">←</span> Volver al inicio</a>
+          <p class="eyebrow">RESULTADOS DE BÚSQUEDA</p>
+          <h1 id="results-title">Encontramos opciones <em>cerca tuyo.</em></h1>
+
+          <form class="results-search-card" id="results-search-form">
+            <label class="search-field" for="results-service-search">
+              <span class="field-icon" aria-hidden="true">⌕</span>
+              <span class="visually-hidden">¿Qué estás buscando?</span>
+              <input id="results-service-search" name="service" type="search" placeholder="¿Qué estás buscando?" />
+            </label>
+            <label class="search-field" for="results-location-search">
+              <span class="field-icon location-icon" aria-hidden="true">⌖</span>
+              <span class="visually-hidden">Tu barrio o ubicación</span>
+              <input id="results-location-search" name="location" type="text" placeholder="Tu barrio o ubicación" />
+            </label>
+            <button class="search-button" type="submit">Buscar</button>
+          </form>
+
+          <p class="results-summary" id="results-summary" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="results-list-section" aria-labelledby="business-results-title">
+        <div class="results-list-heading">
+          <div>
+            <p class="eyebrow">OPCIONES PARA VOS</p>
+            <h2 id="business-results-title">Negocios y oficios encontrados</h2>
+          </div>
+          <span class="results-count" id="results-count" aria-live="polite"></span>
+        </div>
+
+        <div class="filter-bar" aria-label="Filtrar resultados">
+          <span class="filter-label">Filtrar:</span>
+          <button class="filter-chip is-active" type="button" data-filter="all">Todos</button>
+          <button class="filter-chip" type="button" data-filter="open">Abiertos ahora</button>
+          <button class="filter-chip" type="button" data-filter="rating">Mejor calificados</button>
+        </div>
+
+        <details class="advanced-filters" id="advanced-filters">
+          <summary>Más filtros <span aria-hidden="true">⌄</span></summary>
+          <div class="advanced-filter-fields">
+            <label>Provincia
+              <select id="province-filter">
+                <option value="">Todas las provincias</option>
+                <option>Ciudad Autónoma de Buenos Aires</option>
+                <option>Buenos Aires</option>
+                <option>Neuquén</option>
+              </select>
+            </label>
+            <label>Localidad o barrio
+              <select id="locality-filter">
+                <option value="">Todas las zonas</option>
+                <option>Villa del Parque</option>
+                <option>Agronomía</option>
+                <option>Villa Devoto</option>
+              </select>
+            </label>
+            <label>Rubro
+              <select id="category-filter">
+                <option value="">Todos los rubros</option>
+                <option value="plomeria">Plomería</option>
+                <option value="electricidad">Electricidad</option>
+                <option value="gastronomia">Gastronomía</option>
+                <option value="belleza">Belleza y bienestar</option>
+              </select>
+            </label>
+            <label>Distancia
+              <select id="distance-filter">
+                <option value="">Cualquier distancia</option>
+                <option value="8">Hasta 8 cuadras</option>
+                <option value="12">Hasta 12 cuadras</option>
+              </select>
+            </label>
+            <label>Disponibilidad
+              <select id="availability-filter">
+                <option value="">Cualquier horario</option>
+                <option value="open">Abierto ahora</option>
+              </select>
+            </label>
+          </div>
+          <button class="clear-filters-button" type="button" id="clear-filters">Limpiar filtros</button>
+        </details>
+
+        <div class="result-cards" id="result-cards">
+          <article class="result-card" data-result-card data-keywords="plomero plomeria gas reparaciones hogar" data-category="plomeria" data-province="Ciudad Autónoma de Buenos Aires" data-locality="Villa del Parque" data-distance="6" data-open="true" data-rating="4.9">
+            <div class="result-card-image result-image-plumber" aria-hidden="true"><span>◎</span></div>
+            <div class="result-card-body">
+              <div class="result-card-topline">
+                <span class="business-tag">Plomería</span>
+                <span class="open-status">Abierto ahora</span>
+              </div>
+              <h3>El Rápido Servicios</h3>
+              <p class="result-description">Reparaciones de plomería, gas y urgencias para tu hogar.</p>
+              <div class="result-info"><span>⌖ Villa del Parque</span><span>• A 6 cuadras</span></div>
+              <div class="result-card-footer">
+                <span class="rating">★ 4.9 <small>(38 opiniones)</small></span>
+                <button class="view-profile-button" type="button" data-profile="el-rapido">Ver perfil</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="result-card" data-result-card data-keywords="electricista electricidad instalacion reparaciones hogar" data-category="electricidad" data-province="Ciudad Autónoma de Buenos Aires" data-locality="Agronomía" data-distance="10" data-open="true" data-rating="5">
+            <div class="result-card-image result-image-electrician" aria-hidden="true"><span>ϟ</span></div>
+            <div class="result-card-body">
+              <div class="result-card-topline">
+                <span class="business-tag">Electricidad</span>
+                <span class="open-status">Abierto ahora</span>
+              </div>
+              <h3>Juan, Electricista</h3>
+              <p class="result-description">Instalaciones, arreglos y atención en el día para vecinos.</p>
+              <div class="result-info"><span>⌖ Agronomía</span><span>• A 10 cuadras</span></div>
+              <div class="result-card-footer">
+                <span class="rating">★ 5.0 <small>(27 opiniones)</small></span>
+                <button class="view-profile-button" type="button" data-profile="juan-electricista">Ver perfil</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="result-card" data-result-card data-keywords="pizzeria pizza comida restaurante gastronomia empanadas" data-category="gastronomia" data-province="Ciudad Autónoma de Buenos Aires" data-locality="Villa del Parque" data-distance="8" data-open="true" data-rating="4.8">
+            <div class="result-card-image result-image-pizza" aria-hidden="true"><span>◒</span></div>
+            <div class="result-card-body">
+              <div class="result-card-topline">
+                <span class="business-tag">Pizzería</span>
+                <span class="open-status">Abierto ahora</span>
+              </div>
+              <h3>La Esquina Pizza</h3>
+              <p class="result-description">Pizzas al molde, empanadas y platos para compartir.</p>
+              <div class="result-info"><span>⌖ Villa del Parque</span><span>• A 8 cuadras</span></div>
+              <div class="result-card-footer">
+                <span class="rating">★ 4.8 <small>(112 opiniones)</small></span>
+                <button class="view-profile-button" type="button" data-profile="la-esquina-pizza">Ver perfil</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="result-card" data-result-card data-keywords="peluqueria belleza estetica corte cabello bienestar" data-category="belleza" data-province="Ciudad Autónoma de Buenos Aires" data-locality="Villa Devoto" data-distance="12" data-open="false" data-rating="4.7">
+            <div class="result-card-image result-image-beauty" aria-hidden="true"><span>✦</span></div>
+            <div class="result-card-body">
+              <div class="result-card-topline">
+                <span class="business-tag">Peluquería</span>
+                <span class="closed-status">Abre mañana</span>
+              </div>
+              <h3>Estudio Alma</h3>
+              <p class="result-description">Cortes, color y peinados con atención personalizada.</p>
+              <div class="result-info"><span>⌖ Villa Devoto</span><span>• A 12 cuadras</span></div>
+              <div class="result-card-footer">
+                <span class="rating">★ 4.7 <small>(46 opiniones)</small></span>
+                <button class="view-profile-button" type="button" data-profile="estudio-alma">Ver perfil</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="empty-results" id="empty-results" hidden>No encontramos coincidencias exactas. Probá buscar otro rubro o una zona distinta.</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

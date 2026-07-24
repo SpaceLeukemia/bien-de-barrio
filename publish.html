@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Publicá tu negocio en Bien de Barrio." />
+    <title>Publicar mi negocio | Bien de Barrio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="publish-page">
+    <header class="site-header">
+      <a class="brand" href="index.html#inicio" aria-label="Bien de Barrio, ir al inicio"><span class="brand-mark" aria-hidden="true">b</span><span>bien de barrio</span></a>
+      <a class="simple-back-link" href="index.html#inicio">Volver al inicio</a>
+    </header>
+
+    <main class="publish-main">
+      <section class="publish-container" aria-labelledby="publish-title">
+        <div class="publish-heading">
+          <p class="eyebrow">SUMÁ TU TRABAJO A LA RED</p>
+          <h1 id="publish-title">Hagamos que más vecinos encuentren tu negocio.</h1>
+          <p>Completá estos datos. Te va a llevar pocos minutos.</p>
+        </div>
+
+        <div class="account-banner" id="account-banner">
+          <span aria-hidden="true">⌂</span>
+          <p>Para publicar, primero necesitás una cuenta.</p>
+          <a href="auth.html?next=publish">Crear cuenta o ingresar</a>
+        </div>
+
+        <div class="publish-progress" aria-label="Progreso del formulario">
+          <span class="is-current" data-progress="1">1. Tu negocio</span>
+          <span data-progress="2">2. Ubicación</span>
+          <span data-progress="3">3. Contacto</span>
+        </div>
+
+        <form class="publish-form" id="publish-form">
+          <fieldset class="publish-step is-active" data-publish-step="1">
+            <legend>Contanos sobre tu negocio</legend>
+            <p>Esta información será lo primero que vean los vecinos.</p>
+            <label>Nombre del negocio o profesional<input type="text" name="businessName" required placeholder="Ej. El Rápido Servicios" /></label>
+            <div class="form-two-columns">
+              <label>Rubro principal<select name="category" required><option value="">Elegí un rubro</option><option>Plomería</option><option>Electricidad</option><option>Gastronomía</option><option>Belleza y bienestar</option><option>Mascotas</option><option>Moda y arreglos</option><option>Otro</option></select></label>
+              <label>¿Qué sos?<select name="businessType" required><option value="">Elegí una opción</option><option>Comercio con local</option><option>Profesional independiente</option><option>Emprendimiento desde casa</option></select></label>
+            </div>
+            <label>Descripción breve<textarea name="description" required maxlength="280" placeholder="Contá qué ofrecés, qué te diferencia y cómo ayudás a tus vecinos."></textarea><small>Máximo 280 caracteres.</small></label>
+            <div class="publish-step-actions"><span></span><button class="publish-next" type="button" data-next-step>Continuar</button></div>
+          </fieldset>
+
+          <fieldset class="publish-step" data-publish-step="2" hidden>
+            <legend>¿Dónde trabajás?</legend>
+            <p>Esto ayuda a que te encuentren las personas correctas.</p>
+            <div class="form-two-columns">
+              <label>Provincia<select name="province" required><option value="">Elegí una provincia</option><option>Buenos Aires</option><option>Ciudad Autónoma de Buenos Aires</option><option>Córdoba</option><option>Mendoza</option><option>Neuquén</option><option>Santa Fe</option><option>Otra provincia</option></select></label>
+              <label>Localidad<input type="text" name="locality" required placeholder="Ej. Neuquén capital" /></label>
+            </div>
+            <div class="form-two-columns">
+              <label>Barrio o zona<input type="text" name="neighborhood" required placeholder="Ej. Centro" /></label>
+              <label>Dirección <span class="optional">(opcional)</span><input type="text" name="address" placeholder="Ej. Av. San Martín 1234" /></label>
+            </div>
+            <label>Zona de cobertura<input type="text" name="coverage" required placeholder="Ej. Villa del Parque y barrios cercanos" /></label>
+            <div class="publish-step-actions"><button class="publish-back" type="button" data-back-step>Volver</button><button class="publish-next" type="button" data-next-step>Continuar</button></div>
+          </fieldset>
+
+          <fieldset class="publish-step" data-publish-step="3" hidden>
+            <legend>¿Cómo pueden contactarte?</legend>
+            <p>Estos datos se mostrarán a vecinos que quieran consultarte.</p>
+            <div class="form-two-columns">
+              <label>WhatsApp<input type="tel" name="whatsapp" required placeholder="Ej. 11 1234 5678" /></label>
+              <label>Teléfono <span class="optional">(opcional)</span><input type="tel" name="phone" placeholder="Ej. 11 1234 5678" /></label>
+            </div>
+            <label>Horario de atención<input type="text" name="hours" required placeholder="Ej. Lun a sáb, de 9 a 18 h" /></label>
+            <label class="upload-label">Fotos de tu trabajo <span class="optional">(opcional)</span><input type="file" name="photos" accept="image/*" multiple /><small id="photo-count">Podés agregar fotos después desde tu perfil.</small></label>
+            <label class="checkbox-label"><input type="checkbox" name="publishTerms" required /> <span>Confirmo que los datos son correctos y acepto los términos de publicación.</span></label>
+            <div class="publish-step-actions"><button class="publish-back" type="button" data-back-step>Volver</button><button class="publish-next" type="submit">Enviar para publicar</button></div>
+          </fieldset>
+        </form>
+
+        <section class="publish-success" id="publish-success" hidden aria-labelledby="success-title">
+          <span class="success-mark" aria-hidden="true">✓</span>
+          <p class="eyebrow">¡RECIBIMOS TUS DATOS!</p>
+          <h2 id="success-title">Tu negocio está un paso más cerca de aparecer.</h2>
+          <p>Vamos a revisar la información para cuidar la confianza de la comunidad. Después podrás completar el perfil y cargar tus fotos.</p>
+          <a class="success-home-button" href="index.html#inicio">Volver al inicio</a>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

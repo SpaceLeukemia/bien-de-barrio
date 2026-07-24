@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Bien de Barrio: encontrá comercios y oficios cerca tuyo."
+    />
+    <title>Bien de Barrio | Cerca tuyo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Bien de Barrio, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">b</span>
+        <span>bien de barrio</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#cerca">Cerca tuyo</a>
+      </nav>
+
+      <a class="header-login" href="auth.html">Ingresar</a>
+      <a class="header-cta" href="publish.html">Publicar mi negocio</a>
+
+      <button class="menu-button" type="button" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <main id="inicio">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow">COMERCIOS Y OFICIOS LOCALES</p>
+          <h1 id="hero-title">Todo lo que necesitás, <em>cerca tuyo.</em></h1>
+          <p class="hero-description">
+            Encontrá personas y negocios de confianza en tu barrio.
+          </p>
+
+          <form class="search-card" id="search-form">
+            <label class="search-field" for="service-search">
+              <span class="field-icon" aria-hidden="true">⌕</span>
+              <span class="visually-hidden">¿Qué estás buscando?</span>
+              <input
+                id="service-search"
+                name="service"
+                type="search"
+                placeholder="¿Qué estás buscando?"
+                autocomplete="off"
+              />
+            </label>
+
+            <label class="search-field" for="location-search">
+              <span class="field-icon location-icon" aria-hidden="true">⌖</span>
+              <span class="visually-hidden">Tu barrio o ubicación</span>
+              <input
+                id="location-search"
+                name="location"
+                type="text"
+                placeholder="Tu barrio o ubicación"
+                autocomplete="address-level3"
+              />
+            </label>
+
+            <button class="search-button" type="submit">Buscar cerca mío</button>
+          </form>
+
+          <p class="popular-searches">
+            <span>Busquedas populares:</span>
+            <button type="button" data-search="Plomero">Plomero</button>
+            <button type="button" data-search="Pizzería">Pizzería</button>
+            <button type="button" data-search="Electricista">Electricista</button>
+          </p>
+        </div>
+
+        <div class="hero-decoration decoration-one" aria-hidden="true"></div>
+        <div class="hero-decoration decoration-two" aria-hidden="true"></div>
+      </section>
+
+      <section class="categories" id="categorias" aria-labelledby="categories-title">
+        <div class="section-heading">
+          <p class="eyebrow">EXPLORÁ POR RUBRO</p>
+          <h2 id="categories-title">¿Qué necesitás hoy?</h2>
+          <p>Elegí una categoría y encontrá opciones cerca de tu casa.</p>
+        </div>
+
+        <div class="category-grid">
+          <button class="category-card category-home" type="button" data-search="Plomero">
+            <span class="category-icon" aria-hidden="true">⌕</span>
+            <span class="category-name">Hogar y reparaciones</span>
+            <span class="category-detail">Plomeros, electricistas y más</span>
+          </button>
+
+          <button class="category-card category-food" type="button" data-search="Pizzería">
+            <span class="category-icon" aria-hidden="true">♨</span>
+            <span class="category-name">Comida y bebida</span>
+            <span class="category-detail">Pizzerías, panaderías y restaurantes</span>
+          </button>
+
+          <button class="category-card category-beauty" type="button" data-search="Peluquería">
+            <span class="category-icon" aria-hidden="true">✦</span>
+            <span class="category-name">Belleza y bienestar</span>
+            <span class="category-detail">Peluquerías, estética y salud</span>
+          </button>
+
+          <button class="category-card category-pets" type="button" data-search="Veterinaria">
+            <span class="category-icon" aria-hidden="true">♥</span>
+            <span class="category-name">Mascotas</span>
+            <span class="category-detail">Veterinarias, paseos y tiendas</span>
+          </button>
+
+          <button class="category-card category-style" type="button" data-search="Modista">
+            <span class="category-icon" aria-hidden="true">✂</span>
+            <span class="category-name">Moda y arreglos</span>
+            <span class="category-detail">Modistas, zapateros y lavanderías</span>
+          </button>
+
+          <button class="category-card category-more" type="button" data-search="Servicios profesionales">
+            <span class="category-icon" aria-hidden="true">＋</span>
+            <span class="category-name">Ver todos los rubros</span>
+            <span class="category-detail">Descubrí más servicios locales</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="nearby-businesses" id="cerca" aria-labelledby="nearby-title">
+        <div class="businesses-heading">
+          <div>
+            <p class="eyebrow">RECOMENDADOS EN TU ZONA</p>
+            <h2 id="nearby-title">Negocios cerca tuyo</h2>
+          </div>
+          <button class="location-chip" type="button" data-location>
+            <span aria-hidden="true">⌖</span>
+            Elegir mi barrio
+          </button>
+        </div>
+
+        <div class="business-grid">
+          <article class="business-card">
+            <div class="business-image business-image-plumber" aria-hidden="true">
+              <span>◎</span>
+              <p>Servicio confiable</p>
+            </div>
+            <div class="business-body">
+              <div class="business-meta">
+                <span class="business-tag">Plomería</span>
+                <span class="distance">A 6 cuadras</span>
+              </div>
+              <h3>El Rápido Servicios</h3>
+              <p class="business-place">Villa del Parque</p>
+              <div class="business-footer">
+                <span class="rating" aria-label="Calificación 4.9 de 5">★ 4.9 <small>(38)</small></span>
+                <button class="contact-button" type="button" data-contact="El Rápido Servicios">
+                  Contactar
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="business-card">
+            <div class="business-image business-image-pizza" aria-hidden="true">
+              <span>◒</span>
+              <p>Hecho en el barrio</p>
+            </div>
+            <div class="business-body">
+              <div class="business-meta">
+                <span class="business-tag">Pizzería</span>
+                <span class="distance">A 8 cuadras</span>
+              </div>
+              <h3>La Esquina Pizza</h3>
+              <p class="business-place">Villa del Parque</p>
+              <div class="business-footer">
+                <span class="rating" aria-label="Calificación 4.8 de 5">★ 4.8 <small>(112)</small></span>
+                <button class="contact-button" type="button" data-contact="La Esquina Pizza">
+                  Contactar
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="business-card">
+            <div class="business-image business-image-electrician" aria-hidden="true">
+              <span>ϟ</span>
+              <p>Atención en el día</p>
+            </div>
+            <div class="business-body">
+              <div class="business-meta">
+                <span class="business-tag">Electricidad</span>
+                <span class="distance">A 10 cuadras</span>
+              </div>
+              <h3>Juan, Electricista</h3>
+              <p class="business-place">Agronomía</p>
+              <div class="business-footer">
+                <span class="rating" aria-label="Calificación 5 de 5">★ 5.0 <small>(27)</small></span>
+                <button class="contact-button" type="button" data-contact="Juan, Electricista">
+                  Contactar
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <button class="see-more-button" type="button" data-see-more>Ver más negocios</button>
+      </section>
+
+      <section class="merchant-cta" id="sumate" aria-labelledby="merchant-title">
+        <div class="merchant-content">
+          <div class="merchant-copy">
+            <p class="eyebrow">TU TRABAJO MERECE SER ENCONTRADO</p>
+            <h2 id="merchant-title">Tu barrio ya te recomienda. Ahora también puede encontrarte.</h2>
+            <p>
+              Creá el perfil de tu comercio u oficio y conectá con vecinos que están buscando exactamente lo que ofrecés.
+            </p>
+
+            <ul class="merchant-benefits">
+              <li><span aria-hidden="true">✓</span> Mostrá tu trabajo y tus datos de contacto.</li>
+              <li><span aria-hidden="true">✓</span> Recibí consultas directas de tu zona.</li>
+              <li><span aria-hidden="true">✓</span> Sumarte es simple y lleva pocos minutos.</li>
+            </ul>
+
+            <a class="merchant-button" href="publish.html">Quiero sumar mi negocio</a>
+          </div>
+
+          <div class="merchant-visual" aria-hidden="true">
+            <div class="shop-card">
+              <div class="shop-awning"><span></span><span></span><span></span><span></span></div>
+              <div class="shop-sign">Tu negocio</div>
+              <div class="shop-door"></div>
+              <div class="shop-window"></div>
+            </div>
+            <span class="merchant-badge">Hecho en el barrio</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-it-works" aria-labelledby="how-title">
+        <div class="how-heading">
+          <p class="eyebrow">FÁCIL, RÁPIDO Y CERCA</p>
+          <h2 id="how-title">Encontrá lo que necesitás en tres pasos</h2>
+        </div>
+
+        <ol class="steps-list">
+          <li class="step-card">
+            <span class="step-number">1</span>
+            <div class="step-icon step-icon-search" aria-hidden="true">⌕</div>
+            <h3>Contanos qué buscás</h3>
+            <p>Escribí un oficio, comercio o servicio y elegí tu barrio.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number">2</span>
+            <div class="step-icon step-icon-choose" aria-hidden="true">✓</div>
+            <h3>Elegí la mejor opción</h3>
+            <p>Compará negocios cercanos, sus datos y las opiniones de otros vecinos.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number">3</span>
+            <div class="step-icon step-icon-chat" aria-hidden="true">↗</div>
+            <h3>Contactá directamente</h3>
+            <p>Hablá por WhatsApp o teléfono, como lo harías con alguien del barrio.</p>
+          </li>
+        </ol>
+
+        <a class="start-search-link" href="#inicio">Empezar a buscar <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="trust-strip" aria-labelledby="trust-title">
+        <div class="trust-heading">
+          <p class="eyebrow">UNA RED HECHA ENTRE VECINOS</p>
+          <h2 id="trust-title">Porque encontrar a alguien de confianza también es sentirse en casa.</h2>
+        </div>
+
+        <div class="trust-points">
+          <div class="trust-point">
+            <span class="trust-icon" aria-hidden="true">⌂</span>
+            <div>
+              <h3>Cerca de vos</h3>
+              <p>Servicios y comercios de tu propia zona.</p>
+            </div>
+          </div>
+          <div class="trust-point">
+            <span class="trust-icon" aria-hidden="true">♥</span>
+            <div>
+              <h3>Con trato humano</h3>
+              <p>Hablás directo con quien hace el trabajo.</p>
+            </div>
+          </div>
+          <div class="trust-point">
+            <span class="trust-icon" aria-hidden="true">✓</span>
+            <div>
+              <h3>Con información clara</h3>
+              <p>Datos, rubros y opiniones para elegir mejor.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div class="footer-intro">
+          <a class="brand footer-brand" href="#inicio" aria-label="Bien de Barrio, ir al inicio">
+            <span class="brand-mark" aria-hidden="true">b</span>
+            <span>bien de barrio</span>
+          </a>
+          <p>Lo que necesitás, cerca tuyo.</p>
+          <span class="country-note">Empezamos en Buenos Aires. Crecemos barrio por barrio, hacia todo el país.</span>
+        </div>
+
+        <div class="footer-links-group">
+          <h3>Explorá</h3>
+          <a href="#inicio">Inicio</a>
+          <a href="#categorias">Categorías</a>
+          <a href="#cerca">Negocios cerca tuyo</a>
+        </div>
+
+        <div class="footer-links-group">
+          <h3>Para tu negocio</h3>
+          <a href="publish.html">Publicar mi negocio</a>
+          <span>Preguntas frecuentes <small>Próximamente</small></span>
+          <span>Ayuda y contacto <small>Próximamente</small></span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Bien de Barrio</span>
+        <span>Hecho para encontrarnos mejor.</span>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
