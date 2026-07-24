@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tu cuenta en Bien de Barrio." />
+    <title>Mi cuenta | Bien de Barrio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="dashboard-page">
+    <header class="site-header">
+      <a class="brand" href="index.html#inicio" aria-label="Bien de Barrio, ir al inicio"><span class="brand-mark" aria-hidden="true">b</span><span>bien de barrio</span></a>
+      <nav class="desktop-nav" aria-label="Navegación principal"><a href="index.html#categorias">Categorías</a><a href="results.html?service=servicios">Explorar negocios</a></nav>
+      <a class="header-login" href="account.html">Mi cuenta</a>
+      <a class="header-cta" href="publish.html">Publicar mi negocio</a>
+      <button class="menu-button" type="button" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="account-guest dashboard-guest" id="account-guest" hidden>
+        <p class="eyebrow">TU ESPACIO EN LA COMUNIDAD</p>
+        <h1>Ingresá para guardar tus favoritos y tu zona.</h1>
+        <p>Con una cuenta podés volver a los negocios que te interesaron y recibir resultados más cercanos.</p>
+        <a class="auth-submit" href="auth.html">Ingresar o crear cuenta</a>
+      </section>
+
+      <section class="dashboard-container" id="account-dashboard" hidden aria-labelledby="account-title">
+        <div class="dashboard-welcome">
+          <div class="avatar-circle" id="account-avatar">B</div>
+          <div><p class="eyebrow">MI CUENTA</p><h1 id="account-title">Hola</h1><p id="account-location-text">Tu zona preferida</p></div>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="dashboard-card favorites-card" aria-labelledby="favorites-title">
+            <div class="dashboard-card-heading"><div><p class="eyebrow">PARA VOLVER CUANDO QUIERAS</p><h2 id="favorites-title">Mis favoritos</h2></div><a href="results.html?service=servicios">Explorar</a></div>
+            <div class="favorites-list" id="favorites-list"></div>
+            <p class="favorites-empty" id="favorites-empty" hidden>Cuando guardes un negocio desde los resultados, va a aparecer acá.</p>
+          </section>
+
+          <aside class="dashboard-side">
+            <section class="dashboard-card location-card" aria-labelledby="location-title">
+              <h2 id="location-title">Mi zona</h2>
+              <p>Usamos esta ubicación para priorizar negocios cercanos.</p>
+              <form id="account-location-form" class="compact-form">
+                <label>Provincia<select name="province" required><option>Buenos Aires</option><option>Ciudad Autónoma de Buenos Aires</option><option>Córdoba</option><option>Mendoza</option><option>Neuquén</option><option>Santa Fe</option><option>Otra provincia</option></select></label>
+                <label>Localidad o barrio<input name="locality" required placeholder="Ej. Villa del Parque" /></label>
+                <button type="submit">Guardar ubicación</button>
+              </form>
+              <p class="dashboard-feedback" id="location-feedback" aria-live="polite"></p>
+            </section>
+
+            <section class="dashboard-card merchant-invite" id="merchant-invite">
+              <span aria-hidden="true">⌂</span>
+              <h2>¿Tenés un negocio?</h2>
+              <p>Sumalo a Bien de Barrio para que más vecinos puedan encontrarte.</p>
+              <a href="publish.html">Publicar mi negocio</a>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

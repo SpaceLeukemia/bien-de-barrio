@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Panel de comerciante de Bien de Barrio." />
+    <title>Mi negocio | Bien de Barrio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="dashboard-page merchant-page">
+    <header class="site-header">
+      <a class="brand" href="index.html#inicio" aria-label="Bien de Barrio, ir al inicio"><span class="brand-mark" aria-hidden="true">b</span><span>bien de barrio</span></a>
+      <nav class="desktop-nav" aria-label="Navegación principal"><a href="index.html#inicio">Ver sitio</a></nav>
+      <a class="header-login" href="account.html">Mi cuenta</a>
+      <a class="header-cta" href="publish.html">Publicar otro negocio</a>
+      <button class="menu-button" type="button" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="dashboard-guest" id="merchant-guest" hidden>
+        <p class="eyebrow">PANEL PARA COMERCIANTES</p>
+        <h1>Ingresá para administrar tu negocio.</h1>
+        <p>Desde acá vas a poder editar tus datos, horarios, zona de atención y las fotos de tu trabajo.</p>
+        <a class="auth-submit" href="auth.html?next=publish">Ingresar o crear cuenta</a>
+      </section>
+
+      <section class="dashboard-container" id="merchant-dashboard" hidden aria-labelledby="merchant-dashboard-title">
+        <div class="merchant-dashboard-hero">
+          <div><p class="eyebrow">MI NEGOCIO</p><div class="merchant-title-row"><h1 id="merchant-dashboard-title">Tu negocio</h1><span class="business-review-status" id="business-review-status">En revisión</span></div><p id="merchant-dashboard-location">Tu zona de atención</p></div>
+        </div>
+
+        <div class="merchant-stats">
+          <div><strong>0</strong><span>Visitas al perfil</span></div>
+          <div><strong>0</strong><span>Consultas recibidas</span></div>
+          <div><strong>0</strong><span>Opiniones</span></div>
+        </div>
+
+        <div class="merchant-dashboard-grid">
+          <section class="dashboard-card business-edit-card" aria-labelledby="edit-business-title">
+            <div class="dashboard-card-heading"><div><p class="eyebrow">MANTENÉ TU PERFIL AL DÍA</p><h2 id="edit-business-title">Datos de mi negocio</h2></div></div>
+            <form class="business-edit-form" id="merchant-business-form">
+              <div class="form-two-columns"><label>Nombre<input name="businessName" required /></label><label>Rubro<input name="category" required /></label></div>
+              <label>Descripción<textarea name="description" required></textarea></label>
+              <div class="form-two-columns"><label>Zona de cobertura<input name="coverage" required /></label><label>Horario<input name="hours" required /></label></div>
+              <button type="submit">Guardar cambios</button>
+              <p class="dashboard-feedback" id="merchant-feedback" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <aside class="dashboard-side">
+            <section class="dashboard-card photos-manager">
+              <span class="photos-manager-icon" aria-hidden="true">▦</span>
+              <h2>Fotos de mi negocio</h2>
+              <p>Mostrá tu local, productos o trabajos realizados para generar más confianza.</p>
+              <input type="file" id="merchant-photos" accept="image/*" multiple />
+              <span id="merchant-photo-feedback">Todavía no cargaste fotos.</span>
+            </section>
+            <section class="dashboard-card latest-ratings-card">
+              <span aria-hidden="true">★</span><h2>Últimas valoraciones</h2><div class="merchant-ratings-list" id="merchant-ratings-list"><p>Cuando los vecinos dejen opiniones sobre tu trabajo, van a aparecer acá.</p></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
