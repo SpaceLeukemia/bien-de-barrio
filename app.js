@@ -87,6 +87,14 @@ if (resultsSearchForm) {
 
   const updateResults = () => {
     const searchTerm = normalizeText(resultsService.value);
+    const ignoredSearchWords = ["y", "e", "de", "del", "la", "el", "los", "las", "para", "con", "en"];
+    const searchTokens = searchTerm
+      .split(/[^a-z0-9]+/)
+      .filter((token) => token.length > 2 && !ignoredSearchWords.includes(token))
+      .flatMap((token) => {
+        const singularToken = token.replace(/(es|s)$/, "");
+        return singularToken !== token ? [token, singularToken] : [token];
+      });
     const selectedProvince = normalizeText(provinceFilter.value);
     const selectedLocality = normalizeText(localityFilter.value);
     const selectedCategory = normalizeText(categoryFilter.value);
@@ -96,7 +104,10 @@ if (resultsSearchForm) {
 
     resultCards.forEach((card) => {
       const keywords = card.dataset.keywords;
-      const matchesSearch = !searchTerm || keywords.includes(searchTerm) || searchTerm.includes("servicio");
+      const matchesSearch = !searchTerm
+        || keywords.includes(searchTerm)
+        || searchTerm.includes("servicio")
+        || searchTokens.some((token) => keywords.includes(token));
       const matchesQuickFilter = activeFilter === "all"
         || (activeFilter === "open" && card.dataset.open === "true")
         || (activeFilter === "rating" && Number(card.dataset.rating) >= 4.8);
