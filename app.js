@@ -161,8 +161,16 @@ if (resultsSearchForm) {
 }
 
 document.querySelectorAll("[data-profile]").forEach((button) => {
-  button.addEventListener("click", () => {
+  const openProfile = () => {
     window.location.href = `business.html?business=${encodeURIComponent(button.dataset.profile)}`;
+  };
+
+  button.addEventListener("click", openProfile);
+  button.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openProfile();
+    }
   });
 });
 
@@ -468,11 +476,232 @@ if (publishForm) {
       return;
     }
 
-    localStorage.setItem("bb_business_pending", localStorage.getItem("bb_business_draft"));
+    const businessForReview = {
+      ...JSON.parse(localStorage.getItem("bb_business_draft") || "{}"),
+      status: "pending",
+    };
+    localStorage.setItem("bb_business_pending", JSON.stringify(businessForReview));
     localStorage.removeItem("bb_business_draft");
     publishForm.hidden = true;
     document.querySelector(".publish-progress").hidden = true;
     accountBanner.hidden = true;
     publishSuccess.hidden = false;
+  });
+}
+
+const businessCatalog = {
+  "el-rapido": { name: "El Rápido Servicios", category: "Plomería", location: "Villa del Parque", icon: "◎", color: "#4d8d83" },
+  "juan-electricista": { name: "Juan, Electricista", category: "Electricidad", location: "Agronomía", icon: "ϟ", color: "#58749e" },
+  "la-esquina-pizza": { name: "La Esquina Pizza", category: "Pizzería", location: "Villa del Parque", icon: "◒", color: "#d66e50" },
+  "estudio-alma": { name: "Estudio Alma", category: "Peluquería", location: "Villa Devoto", icon: "✦", color: "#ad6e93" },
+};
+
+const activeSession = JSON.parse(localStorage.getItem("bb_session") || "null");
+
+if (activeSession) {
+  document.querySelectorAll(".header-login").forEach((link) => {
+    link.href = "account.html";
+    link.textContent = "Mi cuenta";
+  });
+}
+
+const savedFavorites = () => JSON.parse(localStorage.getItem("bb_favorites") || "[]");
+
+const updateFavoriteButtons = () => {
+  const favorites = savedFavorites();
+  document.querySelectorAll("[data-favorite]").forEach((button) => {
+    const isSaved = favorites.includes(button.dataset.favorite);
+    button.classList.toggle("is-saved", isSaved);
+    button.textContent = isSaved ? "♥" : "♡";
+    button.setAttribute("aria-pressed", String(isSaved));
+  });
+};
+
+document.querySelectorAll("[data-favorite]").forEach((button) => {
+  button.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (!activeSession) {
+      alert("Creá una cuenta o ingresá para guardar tus negocios favoritos.");
+      return;
+    }
+
+    const favorites = savedFavorites();
+    const businessId = button.dataset.favorite;
+    const nextFavorites = favorites.includes(businessId)
+      ? favorites.filter((favorite) => favorite !== businessId)
+      : [...favorites, businessId];
+    localStorage.setItem("bb_favorites", JSON.stringify(nextFavorites));
+    updateFavoriteButtons();
+  });
+  button.addEventListener("keydown", (event) => event.stopPropagation());
+});
+
+updateFavoriteButtons();
+
+const accountDashboard = document.querySelector("#account-dashboard");
+
+if (accountDashboard) {
+  const accountGuest = document.querySelector("#account-guest");
+
+  if (!activeSession) {
+    accountGuest.hidden = false;
+  } else {
+    accountDashboard.hidden = false;
+    const accountName = activeSession.name || "Vecino";
+    const accountTitle = document.querySelector("#account-title");
+    const accountLocationText = document.querySelector("#account-location-text");
+    const accountAvatar = document.querySelector("#account-avatar");
+    const locationForm = document.querySelector("#account-location-form");
+    const locationFeedback = document.querySelector("#location-feedback");
+    const favoritesList = document.querySelector("#favorites-list");
+    const favoritesEmpty = document.querySelector("#favorites-empty");
+    const merchantInvite = document.querySelector("#merchant-invite");
+    const pendingBusiness = JSON.parse(localStorage.getItem("bb_business_pending") || "null");
+
+    accountTitle.textContent = `Hola, ${accountName.split(" ")[0]}`;
+    accountAvatar.textContent = accountName.charAt(0).toUpperCase();
+    accountLocationText.textContent = `${activeSession.locality || "Tu zona"}, ${activeSession.province || "Argentina"}`;
+    locationForm.elements.province.value = activeSession.province || "Buenos Aires";
+    locationForm.elements.locality.value = activeSession.locality || "";
+
+    const renderFavorites = () => {
+      const favorites = savedFavorites().filter((id) => businessCatalog[id]);
+      favoritesList.replaceChildren();
+      favoritesEmpty.hidden = favorites.length !== 0;
+
+      favorites.forEach((id) => {
+        const business = businessCatalog[id];
+        const row = document.createElement("article");
+        const icon = document.createElement("span");
+        const text = document.createElement("div");
+        const name = document.createElement("strong");
+        const details = document.createElement("span");
+        const link = document.createElement("a");
+        row.className = "favorite-row";
+        icon.className = "favorite-row-icon";
+        icon.style.background = business.color;
+        icon.textContent = business.icon;
+        name.textContent = business.name;
+        details.textContent = `${business.category} · ${business.location}`;
+        link.href = `business.html?business=${id}`;
+        link.textContent = "Ver perfil";
+        text.append(name, details);
+        row.append(icon, text, link);
+        favoritesList.append(row);
+      });
+    };
+
+    renderFavorites();
+
+    locationForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      activeSession.province = locationForm.elements.province.value;
+      activeSession.locality = locationForm.elements.locality.value.trim();
+      localStorage.setItem("bb_session", JSON.stringify(activeSession));
+      localStorage.setItem("bb_user", JSON.stringify(activeSession));
+      accountLocationText.textContent = `${activeSession.locality}, ${activeSession.province}`;
+      locationFeedback.textContent = "Tu zona preferida fue actualizada.";
+    });
+
+    if (pendingBusiness) {
+      merchantInvite.querySelector("h2").textContent = "Ya tenés un negocio cargado";
+      merchantInvite.querySelector("p").textContent = "Revisá el estado de tu publicación y mantené sus datos actualizados.";
+      merchantInvite.querySelector("a").href = "merchant.html";
+      merchantInvite.querySelector("a").textContent = "Ir a mi negocio";
+    }
+  }
+}
+
+const merchantDashboard = document.querySelector("#merchant-dashboard");
+
+if (merchantDashboard) {
+  const merchantGuest = document.querySelector("#merchant-guest");
+  const pendingBusiness = JSON.parse(localStorage.getItem("bb_business_pending") || "null");
+
+  if (!activeSession || !pendingBusiness) {
+    merchantGuest.hidden = false;
+    if (activeSession && !pendingBusiness) {
+      merchantGuest.querySelector("h1").textContent = "Todavía no publicaste un negocio.";
+      merchantGuest.querySelector("p:not(.eyebrow)").textContent = "Cuando completes el formulario de publicación, vas a poder administrarlo desde acá.";
+      merchantGuest.querySelector("a").href = "publish.html";
+      merchantGuest.querySelector("a").textContent = "Publicar mi negocio";
+    }
+  } else {
+    merchantDashboard.hidden = false;
+    const businessTitle = document.querySelector("#merchant-dashboard-title");
+    const businessLocation = document.querySelector("#merchant-dashboard-location");
+    const businessForm = document.querySelector("#merchant-business-form");
+    const merchantFeedback = document.querySelector("#merchant-feedback");
+    const merchantPhotos = document.querySelector("#merchant-photos");
+    const merchantPhotoFeedback = document.querySelector("#merchant-photo-feedback");
+
+    businessTitle.textContent = pendingBusiness.businessName || "Tu negocio";
+    businessLocation.textContent = pendingBusiness.coverage || `${pendingBusiness.locality || "Tu zona"}, ${pendingBusiness.province || "Argentina"}`;
+    const businessReviewStatus = document.querySelector("#business-review-status");
+    const isApproved = pendingBusiness.status === "approved";
+    businessReviewStatus.textContent = isApproved ? "✓ Perfil verificado" : "En revisión";
+    businessReviewStatus.classList.toggle("is-approved", isApproved);
+    businessForm.elements.businessName.value = pendingBusiness.businessName || "";
+    businessForm.elements.category.value = pendingBusiness.category || "";
+    businessForm.elements.description.value = pendingBusiness.description || "";
+    businessForm.elements.coverage.value = pendingBusiness.coverage || "";
+    businessForm.elements.hours.value = pendingBusiness.hours || "";
+
+    businessForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(businessForm);
+      ["businessName", "category", "description", "coverage", "hours"].forEach((key) => {
+        pendingBusiness[key] = formData.get(key).trim();
+      });
+      localStorage.setItem("bb_business_pending", JSON.stringify(pendingBusiness));
+      businessTitle.textContent = pendingBusiness.businessName;
+      businessLocation.textContent = pendingBusiness.coverage;
+      merchantFeedback.textContent = "Cambios guardados en tu borrador de publicación.";
+    });
+
+    merchantPhotos.addEventListener("change", () => {
+      const count = merchantPhotos.files.length;
+      merchantPhotoFeedback.textContent = count
+        ? `${count} ${count === 1 ? "foto seleccionada" : "fotos seleccionadas"}. Se cargarán al publicar tu perfil.`
+        : "Todavía no cargaste fotos.";
+    });
+  }
+}
+
+const directorySearch = document.querySelector("#directory-search");
+
+if (directorySearch) {
+  const directoryItems = document.querySelectorAll("[data-directory-search]");
+  const directoryGroups = document.querySelectorAll("[data-directory-group]");
+  const directoryEmpty = document.querySelector("#directory-empty");
+  const normalizeDirectoryText = (value) => value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+
+  const filterDirectory = () => {
+    const query = normalizeDirectoryText(directorySearch.value);
+    let visibleItems = 0;
+
+    directoryItems.forEach((item) => {
+      const shouldShow = !query || normalizeDirectoryText(item.dataset.directorySearch).includes(query);
+      item.hidden = !shouldShow;
+      if (shouldShow) visibleItems += 1;
+    });
+
+    directoryGroups.forEach((group) => {
+      group.hidden = !group.querySelector("[data-directory-search]:not([hidden])");
+    });
+
+    directoryEmpty.hidden = visibleItems !== 0;
+  };
+
+  directorySearch.addEventListener("input", filterDirectory);
+
+  directoryItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      window.location.href = `results.html?service=${encodeURIComponent(item.dataset.directorySearch)}`;
+    });
   });
 }

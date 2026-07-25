@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Todos los rubros de Bien de Barrio." />
+    <title>Todos los rubros | Bien de Barrio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="directory-page">
+    <header class="site-header">
+      <a class="brand" href="index.html#inicio" aria-label="Bien de Barrio, ir al inicio"><span class="brand-mark" aria-hidden="true">b</span><span>bien de barrio</span></a>
+      <nav class="desktop-nav" aria-label="Navegación principal"><a href="index.html#inicio">Inicio</a><a href="results.html?service=servicios">Explorar negocios</a></nav>
+      <a class="header-login" href="auth.html">Ingresar</a>
+      <a class="header-cta" href="publish.html">Publicar mi negocio</a>
+      <button class="menu-button" type="button" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </header>
+
+    <main>
+      <section class="directory-hero" aria-labelledby="directory-title">
+        <div class="directory-container">
+          <a class="back-link" href="index.html#categorias"><span aria-hidden="true">←</span> Volver a categorías</a>
+          <p class="eyebrow">DIRECTORIO DE RUBROS</p>
+          <h1 id="directory-title">Todo lo que necesitás, <em>en un solo lugar.</em></h1>
+          <p>Explorá los 52 rubros disponibles. Vamos a seguir ampliando la red hasta llegar a 100 y más.</p>
+          <label class="directory-search-field" for="directory-search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Buscar un rubro</span><input id="directory-search" type="search" placeholder="Buscá un rubro: plomero, farmacia, flete..." /></label>
+        </div>
+      </section>
+
+      <section class="directory-list-section" aria-labelledby="directory-list-title">
+        <div class="directory-list-heading"><div><p class="eyebrow">EXPLORÁ POR CATEGORÍA</p><h2 id="directory-list-title">Rubros disponibles</h2></div><span>52 rubros · 6 categorías</span></div>
+
+        <div class="directory-groups" id="directory-groups">
+          <section class="directory-group" data-directory-group>
+            <div class="directory-group-heading"><span class="directory-group-icon home-icon" aria-hidden="true">⌂</span><div><h2>Servicios para el Hogar y Mantenimiento</h2><p>10 rubros</p></div></div>
+            <div class="directory-rubros">
+              <button type="button" data-directory-search="Plomería y Destapes">Plomería y Destapes <span>→</span></button><button type="button" data-directory-search="Gasistas Matriculados">Gasistas Matriculados <span>→</span></button><button type="button" data-directory-search="Electricistas">Electricistas <span>→</span></button><button type="button" data-directory-search="Cerrajería 24 hs">Cerrajería 24 hs <span>→</span></button><button type="button" data-directory-search="Pintores y Albañilería">Pintores y Albañilería <span>→</span></button><button type="button" data-directory-search="Reparación e Instalación de Aire Acondicionado">Reparación e Instalación de Aire Acondicionado <span>→</span></button><button type="button" data-directory-search="Fumigación y Control de Plagas">Fumigación y Control de Plagas <span>→</span></button><button type="button" data-directory-search="Limpieza de Tapizados y Alfombras">Limpieza de Tapizados y Alfombras <span>→</span></button><button type="button" data-directory-search="Carpintería y Muebles a Medida">Carpintería y Muebles a Medida <span>→</span></button><button type="button" data-directory-search="Servicio Técnico de Electrodomésticos">Servicio Técnico de Electrodomésticos <span>→</span></button>
+            </div>
+          </section>
+
+          <section class="directory-group" data-directory-group>
+            <div class="directory-group-heading"><span class="directory-group-icon food-icon" aria-hidden="true">♨</span><div><h2>Gastronomía y Salidas</h2><p>10 rubros</p></div></div>
+            <div class="directory-rubros">
+              <button type="button" data-directory-search="Pizzerías y Empanaderías">Pizzerías y Empanaderías <span>→</span></button><button type="button" data-directory-search="Parrillas y Restaurantes de Carne">Parrillas y Restaurantes de Carne <span>→</span></button><button type="button" data-directory-search="Cervecerías y Bares de Tragos">Cervecerías y Bares de Tragos <span>→</span></button><button type="button" data-directory-search="Hamburgueserías">Hamburgueserías <span>→</span></button><button type="button" data-directory-search="Cafeterías de Especialidad y Panaderías">Cafeterías de Especialidad y Panaderías <span>→</span></button><button type="button" data-directory-search="Sushi y Comida Asiática">Sushi y Comida Asiática <span>→</span></button><button type="button" data-directory-search="Heladerías Artesanales">Heladerías Artesanales <span>→</span></button><button type="button" data-directory-search="Rotiserías y Comida Casera">Rotiserías y Comida Casera <span>→</span></button><button type="button" data-directory-search="Pastelería y Repostería">Pastelería y Repostería <span>→</span></button><button type="button" data-directory-search="Deliveries 24 hs">Deliveries 24 hs <span>→</span></button>
+            </div>
+          </section>
+
+          <section class="directory-group" data-directory-group>
+            <div class="directory-group-heading"><span class="directory-group-icon wellbeing-icon" aria-hidden="true">✦</span><div><h2>Salud, Bienestar y Cuidado Personal</h2><p>10 rubros</p></div></div>
+            <div class="directory-rubros">
+              <button type="button" data-directory-search="Kinesiología y Fisioterapia">Kinesiología y Fisioterapia <span>→</span></button><button type="button" data-directory-search="Odontología y Ortodoncia">Odontología y Ortodoncia <span>→</span></button><button type="button" data-directory-search="Psicólogos y Terapeutas">Psicólogos y Terapeutas <span>→</span></button><button type="button" data-directory-search="Peluquerías y Barberías">Peluquerías y Barberías <span>→</span></button><button type="button" data-directory-search="Centros de Estética y Depilación">Centros de Estética y Depilación <span>→</span></button><button type="button" data-directory-search="Podología">Podología <span>→</span></button><button type="button" data-directory-search="Manicuría y Belleza de Uñas">Manicuría y Belleza de Uñas <span>→</span></button><button type="button" data-directory-search="Masajistas y Terapias Corporales">Masajistas y Terapias Corporales <span>→</span></button><button type="button" data-directory-search="Veterinarias y Guarderías Caninas">Veterinarias y Guarderías Caninas <span>→</span></button><button type="button" data-directory-search="Peluquería Canina y Pet Shops">Peluquería Canina y Pet Shops <span>→</span></button>
+            </div>
+          </section>
+
+          <section class="directory-group" data-directory-group>
+            <div class="directory-group-heading"><span class="directory-group-icon transport-icon" aria-hidden="true">↗</span><div><h2>Transporte, Movilidad y Logística</h2><p>8 rubros</p></div></div>
+            <div class="directory-rubros">
+              <button type="button" data-directory-search="Taxis y Remises 24 hs">Taxis y Remises 24 hs <span>→</span></button><button type="button" data-directory-search="Traslados a Aeropuertos">Traslados a Aeropuertos (Ezeiza / Aeroparque) <span>→</span></button><button type="button" data-directory-search="Fletes y Mudanzas">Fletes y Mudanzas <span>→</span></button><button type="button" data-directory-search="Motos, Mensajería y Cadetería">Motos, Mensajería y Cadetería <span>→</span></button><button type="button" data-directory-search="Mecánica General y Electricidad del Automóvil">Mecánica General y Electricidad del Automóvil <span>→</span></button><button type="button" data-directory-search="Auxilio Mecánico y Grúas">Auxilio Mecánico y Grúas <span>→</span></button><button type="button" data-directory-search="Gomerías 24 hs">Gomerías 24 hs <span>→</span></button><button type="button" data-directory-search="Lavaderos de Autos y Detailers">Lavaderos de Autos y Detailers <span>→</span></button>
+            </div>
+          </section>
+
+          <section class="directory-group" data-directory-group>
+            <div class="directory-group-heading"><span class="directory-group-icon commerce-icon" aria-hidden="true">◎</span><div><h2>Comercio de Cercanía y Alimentos</h2><p>6 rubros</p></div></div>
+            <div class="directory-rubros">
+              <button type="button" data-directory-search="Carnicerías y Granjas">Carnicerías y Granjas <span>→</span></button><button type="button" data-directory-search="Verdulerías y Fruterías">Verdulerías y Fruterías <span>→</span></button><button type="button" data-directory-search="Dietéticas y Almacenes Naturales">Dietéticas y Almacenes Naturales <span>→</span></button><button type="button" data-directory-search="Fiambrerías y Queserías">Fiambrerías y Queserías <span>→</span></button><button type="button" data-directory-search="Farmacias 24 hs">Farmacias 24 hs <span>→</span></button><button type="button" data-directory-search="Pollerías">Pollerías <span>→</span></button>
+            </div>
+          </section>
+
+          <section class="directory-group" data-directory-group>
+            <div class="directory-group-heading"><span class="directory-group-icon professional-icon" aria-hidden="true">✂</span><div><h2>Servicios Especializados y Profesionales</h2><p>8 rubros</p></div></div>
+            <div class="directory-rubros">
+              <button type="button" data-directory-search="Modistas, Sastres y Arreglo de Ropa">Modistas, Sastres y Arreglo de Ropa <span>→</span></button><button type="button" data-directory-search="Servicio Técnico de Celulares y Tablets">Servicio Técnico de Celulares y Tablets <span>→</span></button><button type="button" data-directory-search="Servicio Técnico de Computadoras y Laptops">Servicio Técnico de Computadoras y Laptops <span>→</span></button><button type="button" data-directory-search="Zapaterías y Reparación de Calzado">Zapaterías y Reparación de Calzado <span>→</span></button><button type="button" data-directory-search="Imprentas, Fotocopias y Cartelería">Imprentas, Fotocopias y Cartelería <span>→</span></button><button type="button" data-directory-search="Abogados y Asesoría Legal">Abogados y Asesoría Legal <span>→</span></button><button type="button" data-directory-search="Contadores y Asesoría Impositiva">Contadores y Asesoría Impositiva <span>→</span></button><button type="button" data-directory-search="Fotógrafos y Videógrafos">Fotógrafos y Videógrafos <span>→</span></button>
+            </div>
+          </section>
+        </div>
+        <p class="directory-empty" id="directory-empty" hidden>No encontramos ese rubro. Probá con otra palabra.</p>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
